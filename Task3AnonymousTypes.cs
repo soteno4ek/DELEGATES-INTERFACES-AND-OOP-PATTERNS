@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 /// <summary>
 /// Книга с названием, автором и годом издания.
@@ -72,7 +72,7 @@ internal static class Task3AnonymousTypes
     /// Демонстрирует создание анонимных типов в заданном режиме.
     /// </summary>
     /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true — авто-режим, false — ручной ввод.</param>
+    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
     public static void Run(Validator v, bool auto)
     {
         Console.WriteLine("\n=== Задание 3. Анонимные типы ===");
@@ -83,7 +83,7 @@ internal static class Task3AnonymousTypes
     /// Основная логика задания 3.
     /// </summary>
     /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true — авто-режим, false — ручной ввод.</param>
+    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
     private static void Execute(Validator v, bool auto)
 {
     string title = auto
