@@ -1,12 +1,4 @@
-using System;
-
-/// <summary>
-/// Делегат математической операции над двумя целыми числами.
-/// </summary>
-/// <param name="x">Первый операнд.</param>
-/// <param name="y">Второй операнд.</param>
-/// <returns>Результат операции.</returns>
-internal delegate int MathOperation(int x, int y);
+﻿using System;
 
 /// <summary>
 /// Задание 1. Калькулятор на делегатах.
@@ -47,16 +39,20 @@ internal static class Task1Calculator
     }
 
     /// <summary>
-    /// Вычисляет результат, используя переданный делегат операции.
+    /// Вычисляет результат, используя переданный
+    /// делегат операции.
     /// </summary>
     /// <param name="a">Первый аргумент.</param>
     /// <param name="b">Второй аргумент.</param>
-    /// <param name="op">Делегат математической операции.</param>
+    /// <param name="op">
+    /// Делегат математической операции.
+    /// </param>
     /// <returns>Результат вызова делегата.</returns>
     /// <exception cref="Exception">
     /// Если <paramref name="op"/> равен null.
     /// </exception>
-    public static int Calculate(int a, int b, MathOperation op)
+    public static int Calculate(
+        int a, int b, MathOperation op)
     {
         if (op == null)
         {
@@ -66,53 +62,83 @@ internal static class Task1Calculator
     }
 
     /// <summary>
-    /// Демонстрирует работу делегатов в рамках задания 1.
+    /// Демонстрирует работу делегатов в рамках
+    /// задания 1.
     /// </summary>
-    /// <param name="v">Валидатор для чтения ввода.</param>
+    /// <param name="v">
+    /// Валидатор для чтения ввода.
+    /// </param>
     public static void Run(Validator v)
     {
-        Console.WriteLine("\n=== Задание 1. Калькулятор ===");
+        Console.WriteLine(
+            "\n=== Задание 1. Калькулятор ===");
         bool auto = v.ReadAutoMode();
         Execute(v, auto);
     }
 
     /// <summary>
-    /// Демонстрирует работу делегатов в заданном режиме.
+    /// Демонстрирует работу делегатов в заданном
+    /// режиме.
     /// </summary>
-    /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
+    /// <param name="v">
+    /// Валидатор для чтения ввода.
+    /// </param>
+    /// <param name="auto">
+    /// true - авто-режим, false - ручной ввод.
+    /// </param>
     public static void Run(Validator v, bool auto)
     {
-        Console.WriteLine("\n=== Задание 1. Калькулятор ===");
+        Console.WriteLine(
+            "\n=== Задание 1. Калькулятор ===");
         Execute(v, auto);
     }
 
     /// <summary>
     /// Основная логика задания 1.
     /// </summary>
-    /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
-    private static void Execute(Validator v, bool auto)
+    /// <param name="v">
+    /// Валидатор для чтения ввода.
+    /// </param>
+    /// <param name="auto">
+    /// true - авто-режим, false - ручной ввод.
+    /// </param>
+    private static void Execute(
+        Validator v, bool auto)
     {
-        int a = auto ? 5 : v.ReadInt("Введите первое целое число (a): ");
-        int b = auto ? 6 : v.ReadInt("Введите второе целое число (b): ");
+        int a = auto
+            ? 5
+            : v.ReadInt(
+                "Введите первое целое число (a): ");
+        int b = auto
+            ? 6
+            : v.ReadInt(
+                "Введите второе целое число (b): ");
 
         if (auto)
         {
-            Console.WriteLine($"Авто: a = {a}, b = {b}");
+            Console.WriteLine(
+                $"Авто: a = {a}, b = {b}");
         }
 
         MathOperation addOp = Add;
         MathOperation subOp = Subtract;
         MathOperation mulOp = Multiply;
 
-        Console.WriteLine($"Прямой вызов: a + b = {addOp(a, b)}");
-        Console.WriteLine($"Прямой вызов: a - b = {subOp(a, b)}");
-        Console.WriteLine($"Прямой вызов: a * b = {mulOp(a, b)}");
+        Console.WriteLine(
+            $"Прямой вызов: a + b = {addOp(a, b)}");
+        Console.WriteLine(
+            $"Прямой вызов: a - b = {subOp(a, b)}");
+        Console.WriteLine(
+            $"Прямой вызов: a * b = {mulOp(a, b)}");
 
         Console.WriteLine("Через Calculate:");
-        Console.WriteLine($"{a} + {b} = {Calculate(a, b, Add)}");
-        Console.WriteLine($"{a} - {b} = {Calculate(a, b, Subtract)}");
-        Console.WriteLine($"{a} * {b} = {Calculate(a, b, Multiply)}");
+        Console.WriteLine(
+            $"{a} + {b} = {Calculate(a, b, Add)}");
+        Console.WriteLine(
+            $"{a} - {b} = " +
+            $"{Calculate(a, b, Subtract)}");
+        Console.WriteLine(
+            $"{a} * {b} = " +
+            $"{Calculate(a, b, Multiply)}");
     }
 }

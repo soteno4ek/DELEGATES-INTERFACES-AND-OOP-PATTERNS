@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 /// <summary>
 /// Класс для чтения и проверки данных с консоли.
@@ -89,7 +89,7 @@ internal class Validator
     /// <summary>
     /// Спрашивает у пользователя режим работы: авто (демо-значения) или ручной ввод.
     /// </summary>
-    /// <returns><c>true</c> - авто-режим, <c>false</c> - ручной ввод.</returns>
+    /// <returns><c>true</c> — авто-режим, <c>false</c> — ручной ввод.</returns>
     public bool ReadAutoMode()
     {
         Console.WriteLine("Режим работы:");
