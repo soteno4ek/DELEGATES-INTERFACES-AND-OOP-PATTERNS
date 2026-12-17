@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 /// <summary>
 /// Интерфейс объекта, умеющего мяукать.
@@ -18,7 +18,7 @@ internal interface IMeowable
 }
 
 /// <summary>
-/// Кот — сущность, умеющая мяукать.
+/// Кот - сущность, умеющая мяукать.
 /// </summary>
 internal class Cat : IMeowable
 {
@@ -80,20 +80,20 @@ internal class Cat : IMeowable
 }
 
 /// <summary>
-/// Произвольный мяукающий класс — робот-кот.
+/// Произвольный мяукающий класс - тест-кот.
 /// </summary>
-internal class RobotCat : IMeowable
+internal class TestCat : IMeowable
 {
     /// <summary>
-    /// Модель робота-кота.
+    /// Модель тест-кота.
     /// </summary>
     public string Model { get; }
 
     /// <summary>
-    /// Создаёт робота-кота указанной модели.
+    /// Создаёт тест-кота указанной модели.
     /// </summary>
     /// <param name="model">Название модели.</param>
-    public RobotCat(string model)
+    public TestCat(string model)
     {
         Model = string.IsNullOrWhiteSpace(model) ? "Unknown" : model;
     }
@@ -103,7 +103,7 @@ internal class RobotCat : IMeowable
     /// </summary>
     public void Meow()
     {
-        Console.WriteLine($"Робот {Model}: бип-мяу!");
+        Console.WriteLine($"Тест {Model}: тест-мяу!");
     }
 
     /// <summary>
@@ -121,9 +121,9 @@ internal class RobotCat : IMeowable
         string sequence = "";
         for (int i = 0; i < times; i++)
         {
-            sequence += i == 0 ? "бип-мяу" : "-бип-мяу";
+            sequence += i == 0 ? "тест-мяу" : "-тест-мяу";
         }
-        Console.WriteLine($"Робот {Model}: {sequence}!");
+        Console.WriteLine($"Тест {Model}: {sequence}!");
     }
 }
 
@@ -221,7 +221,7 @@ internal static class Task4Cats
     /// Демонстрирует работу с котами в заданном режиме.
     /// </summary>
     /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true — авто-режим, false — ручной ввод.</param>
+    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
     public static void Run(Validator v, bool auto)
     {
         Console.WriteLine("\n=== Задание 4. Кот ===");
@@ -232,7 +232,7 @@ internal static class Task4Cats
     /// Основная логика задания 4.
     /// </summary>
     /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true — авто-режим, false — ручной ввод.</param>
+    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
     private static void Execute(Validator v, bool auto)
     {
         string firstName = auto
@@ -241,9 +241,9 @@ internal static class Task4Cats
         string secondName = auto
             ? "Мурзик"
             : v.ReadNonEmptyString("Имя второго кота: ");
-        string robotModel = auto
-            ? "RX-77"
-            : v.ReadNonEmptyString("Модель робота-кота: ");
+        string testModel = auto
+            ? "Test"
+            : v.ReadNonEmptyString("Модель тест-кота: ");
         string counterName = auto
             ? "Барсик-счётчик"
             : v.ReadNonEmptyString("Имя кота-счётчика: ");
@@ -253,7 +253,7 @@ internal static class Task4Cats
             Console.WriteLine("Авто-значения:");
             Console.WriteLine($"  Первый кот: {firstName}");
             Console.WriteLine($"  Второй кот: {secondName}");
-            Console.WriteLine($"  Робот: {robotModel}");
+            Console.WriteLine($"  Тест: {testModel}");
             Console.WriteLine($"  Кот-счётчик: {counterName}");
         }
 
@@ -266,9 +266,9 @@ internal static class Task4Cats
         Console.WriteLine("\nПроверка IMeowable и MeowsCare:");
 
         Cat secondCat = new Cat(secondName);
-        RobotCat robotCat = new RobotCat(robotModel);
+        TestCat testCat = new TestCat(testModel);
 
-        Funs.MeowsCare(barsik, secondCat, robotCat);
+        Funs.MeowsCare(barsik, secondCat, testCat);
 
         Console.WriteLine("\nПодсчёт мяуканий через декоратор:");
 
