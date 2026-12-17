@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 /// <summary>
@@ -8,7 +8,7 @@ internal static class StringExtensions
 {
     /// <summary>
     /// Проверяет, является ли строка палиндромом.
-    /// Встроенные методы строк не используются — только обход по индексам.
+    /// Используется обход по индексам.
     /// </summary>
     /// <param name="str">Проверяемая строка.</param>
     /// <returns><c>true</c>, если строка является палиндромом; иначе <c>false</c>.</returns>
@@ -25,9 +25,32 @@ internal static class StringExtensions
 
         while (left < right)
         {
+            
             char leftChar = str[left];
             char rightChar = str[right];
 
+            if (leftChar == ' ')
+            {
+                left++;
+                continue;
+            }
+            
+            if (rightChar == ' ')
+            {
+                right--;
+                continue;
+            }
+            
+            if (leftChar >= 'А' && leftChar <= 'Я')
+            {
+                leftChar = (char)(leftChar + 32);
+            }
+
+            if (rightChar >= 'А' && rightChar <= 'Я')
+            {
+                rightChar = (char)(rightChar + 32);
+            }
+            
             if (leftChar >= 'A' && leftChar <= 'Z')
             {
                 leftChar = (char)(leftChar + 32);
@@ -101,7 +124,7 @@ internal static class Task2Extensions
     /// Демонстрирует работу расширяющих методов в заданном режиме.
     /// </summary>
     /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true — авто-режим, false — ручной ввод.</param>
+    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
     public static void Run(Validator v, bool auto)
     {
         Console.WriteLine("\n=== Задание 2. Расширяющие методы ===");
@@ -112,7 +135,7 @@ internal static class Task2Extensions
     /// Основная логика задания 2.
     /// </summary>
     /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true — авто-режим, false — ручной ввод.</param>
+    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
     private static void Execute(Validator v, bool auto)
     {
         string s = auto
