@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 /// <summary>
 /// Интерфейс для работы с вещественным значением и изменения состояния дроби.
@@ -79,7 +79,7 @@ internal class Fraction : ICloneable, IFractionMutable
     /// </summary>
     /// <param name="left">Левая дробь.</param>
     /// <param name="right">Правая дробь.</param>
-    /// <returns>Новая дробь — результат сложения.</returns>
+    /// <returns>Новая дробь - результат сложения.</returns>
     /// <exception cref="Exception">Если хотя бы одна дробь равна null.</exception>
     public static Fraction operator +(Fraction left, Fraction right)
     {
@@ -402,7 +402,7 @@ internal static class Task5Fractions
     /// Демонстрирует работу с дробями в заданном режиме.
     /// </summary>
     /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true — авто-режим, false — ручной ввод.</param>
+    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
     public static void Run(Validator v, bool auto)
     {
         Console.WriteLine("\n=== Задание 5. Дроби ===");
@@ -413,7 +413,7 @@ internal static class Task5Fractions
     /// Основная логика задания 5.
     /// </summary>
     /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true — авто-режим, false — ручной ввод.</param>
+    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
     private static void Execute(Validator v, bool auto)
     {
         Fraction f1 = auto ? new Fraction(1, 3) : ReadFraction(v, "f1");
