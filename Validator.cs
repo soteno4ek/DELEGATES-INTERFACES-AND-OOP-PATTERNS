@@ -1,30 +1,10 @@
-﻿using System;
+using System;
 
 /// <summary>
 /// Класс для чтения и проверки данных с консоли.
 /// </summary>
 internal class Validator
 {
-    /// <summary>
-    /// Читает неотрицательное десятичное число.
-    /// </summary>
-    /// <param name="prompt">Приглашение к вводу.</param>
-    /// <returns>Введённое неотрицательное число.</returns>
-    public decimal ReadDecimal(string prompt)
-    {
-        Console.Write(prompt);
-        string? input = Console.ReadLine();
-        decimal result = 0m;
-
-        while (!decimal.TryParse(input, out result) || result < 0)
-        {
-            Console.WriteLine("Число >= 0");
-            Console.WriteLine();
-            Console.Write(prompt);
-            input = Console.ReadLine();
-        }
-        return result;
-    }
 
     /// <summary>
     /// Читает целое число.
@@ -109,7 +89,7 @@ internal class Validator
     /// <summary>
     /// Спрашивает у пользователя режим работы: авто (демо-значения) или ручной ввод.
     /// </summary>
-    /// <returns><c>true</c> — авто-режим, <c>false</c> — ручной ввод.</returns>
+    /// <returns><c>true</c> - авто-режим, <c>false</c> - ручной ввод.</returns>
     public bool ReadAutoMode()
     {
         Console.WriteLine("Режим работы:");
