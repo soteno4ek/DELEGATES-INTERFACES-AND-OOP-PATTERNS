@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 /// <summary>
 /// Делегат математической операции над двумя целыми числами.
@@ -80,7 +80,7 @@ internal static class Task1Calculator
     /// Демонстрирует работу делегатов в заданном режиме.
     /// </summary>
     /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true — авто-режим, false — ручной ввод.</param>
+    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
     public static void Run(Validator v, bool auto)
     {
         Console.WriteLine("\n=== Задание 1. Калькулятор ===");
@@ -91,7 +91,7 @@ internal static class Task1Calculator
     /// Основная логика задания 1.
     /// </summary>
     /// <param name="v">Валидатор для чтения ввода.</param>
-    /// <param name="auto">true — авто-режим, false — ручной ввод.</param>
+    /// <param name="auto">true - авто-режим, false - ручной ввод.</param>
     private static void Execute(Validator v, bool auto)
     {
         int a = auto ? 5 : v.ReadInt("Введите первое целое число (a): ");
